@@ -645,17 +645,84 @@ a:hover {
     animation: fadeIn 0.6s ease-out;
 }
 
+/* ========================================
+   Print Button
+   ======================================== */
+.print-btn {
+    position: fixed;
+    bottom: var(--spacing-lg);
+    right: var(--spacing-lg);
+    width: 56px;
+    height: 56px;
+    background: var(--color-primary);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: var(--shadow-lg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--transition-base);
+    z-index: 100;
+}
+
+.print-btn:hover {
+    background: var(--color-accent);
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-xl);
+}
+
+.diploma-link {
+    display: inline-block;
+    margin-top: var(--spacing-sm);
+    color: var(--color-primary);
+    font-weight: var(--font-weight-medium);
+    font-size: 0.9rem;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    transition: all var(--transition-fast);
+}
+
+.diploma-link:hover {
+    color: var(--color-accent);
+    text-decoration-color: var(--color-accent);
+}
+
 /* Print Styles */
 @media print {
+
+    .print-btn,
+    .diploma-link {
+        display: none !important;
+    }
+
     .hero {
         background: white;
         color: black;
         border-bottom: 2px solid var(--color-primary);
+        padding: var(--spacing-md) 0;
     }
 
     .hero-name,
     .hero-title {
         color: black;
+    }
+
+    .hero-contact {
+        margin-top: var(--spacing-sm);
+    }
+
+    .contact-item {
+        color: black;
+        background: none;
+        padding: 0;
+        border: none;
+        backdrop-filter: none;
+    }
+
+    .contact-item svg {
+        stroke: var(--color-primary);
     }
 
     .card {
@@ -668,5 +735,15 @@ a:hover {
         background: white;
         color: black;
         border-top: 2px solid var(--color-primary);
+        padding: var(--spacing-sm) 0;
+        margin-top: var(--spacing-lg);
+    }
+
+    .footer-text {
+        color: black;
+    }
+
+    .footer-links {
+        display: none;
     }
 }
